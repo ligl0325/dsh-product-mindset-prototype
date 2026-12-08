@@ -14,10 +14,22 @@
 
 ## 安装
 
-> 推荐用 **GitHub 方式**：装进去的是某个具体 commit 的正式包，目录改名、换盘、删掉本地仓库都不影响运行，
-> 而且你和同事跑的是同一份代码。
+> 推荐用 **npm 方式**（一行命令、版本锁定、同事最省事）。GitHub 方式适合想钉 commit 的快照；
+> 本地 link 只给开发期用。
 
-**方式一：GitHub（推荐，发给同事也用这个）**
+**方式一：npm（推荐，同事最省事）**
+
+已发布到 npm 公共仓库：**dsh-product-mindset-prototype@2.2.0**（七技能版）。
+
+```js
+plugin_manager({ action: "install_bundle", target: "dsh-product-mindset-prototype@2.2.0" })
+```
+
+在 **Plugins → 添加插件** 里填 `dsh-product-mindset-prototype@2.2.0` 也可以（若你的插件管理器要求前缀，写成 `npm:dsh-product-mindset-prototype@2.2.0`）。
+
+装的是 npm 上的版本快照（不会跟 main 漂），升级 = 卸掉再装新版本号。
+
+**方式二：GitHub（想钉 commit 时用）**
 
 仓库：<https://github.com/ligl0325/dsh-product-mindset-prototype>
 
@@ -30,7 +42,7 @@ plugin_manager({ action: "install_bundle", target: "github:ligl0325/dsh-product-
 装好后 `pnpm-lock.yaml` 会把版本钉在解析到的那个 commit 上（形如 `.../tar.gz/<commit>`），
 也就是说**装的是快照，不会自己跟着 main 漂**；要更新见下面「更新流程与协作约定」。
 
-**方式二：本地目录 link（只给开发期用）**
+**方式三：本地目录 link（只给开发期用）**
 
 在 DSH 里打开 **Plugins**，选「添加插件」，选中你 clone 出来的这个目录；或让 Agent 执行
 （把 `<本仓库目录>` 换成你自己的绝对路径）：
@@ -40,9 +52,9 @@ plugin_manager({ action: "install_bundle", target: "<本仓库目录>" })
 ```
 
 它会被记成 `link:<目录>`，改本地文件立即生效——调试时方便，**但目录一改名或挪盘，插件就直接失效**。
-所以调完记得切回方式一。
+所以调完记得切回方式一（npm）。
 
-**方式三：tarball（对方不方便用 git 时）**
+**方式四：tarball（对方不方便用 git 时）**
 
 ```sh
 pnpm pack        # 产出 dsh-product-mindset-prototype-<version>.tgz
