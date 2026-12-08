@@ -19,13 +19,13 @@
 
 **方式一：npm（推荐，同事最省事）**
 
-已发布到 npm 公共仓库：**dsh-product-mindset-prototype@2.2.0**（七技能版）。
+已发布到 npm 公共仓库：**dsh-product-mindset-prototype@2.2.1**（七技能版）。
 
 ```js
-plugin_manager({ action: "install_bundle", target: "dsh-product-mindset-prototype@2.2.0" })
+plugin_manager({ action: "install_bundle", target: "dsh-product-mindset-prototype@2.2.1" })
 ```
 
-在 **Plugins → 添加插件** 里填 `dsh-product-mindset-prototype@2.2.0` 也可以（若你的插件管理器要求前缀，写成 `npm:dsh-product-mindset-prototype@2.2.0`）。
+在 **Plugins → 添加插件** 里填 `dsh-product-mindset-prototype@2.2.1` 也可以（若你的插件管理器要求前缀，写成 `npm:dsh-product-mindset-prototype@2.2.1`）。
 
 装的是 npm 上的版本快照（不会跟 main 漂），升级 = 卸掉再装新版本号。
 
