@@ -10,6 +10,7 @@
 | `product-prototype-review` | 原型与业务功能说明的六维校验，输出 P0/P1/P2 评审报告 | 纯 Markdown |
 | `requirement-analysis` | 五级需求拆解（系统—模块—功能组—操作—规则）→ 带追溯、待确认项、问题汇总的 Excel | Python（`openpyxl`，DSH 自带） |
 | `axure-prd-docx` | Axure 原型 + 五级需求表 + 文档模板 → 带截图和「规则｜说明」表格的 DOCX 需求文档 | Node + 无头 Chrome（依赖已内置） |
+| `demo-rebuild` | 设计稿 → 全流程可交互 Demo 的多代理车间方法论（S0 盘点→S8 硬化与内网部署）：逐页提取、令牌零件库、页面映射、多车间并行铺量、全路由巡检、文案脱敏门禁、内网部署 | 纯 Markdown |
 
 ## 安装
 
