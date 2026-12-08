@@ -1,6 +1,6 @@
 # 产品技能包 · dsh-product-mindset-prototype
 
-把六个产品经理技能打成一个 DeepSeek Harness 插件，**装完直接说人话就能用**，不用敲 `/技能名`，也不用往 `~/.agents/skills` 里散装复制。
+把七个产品与原型技能打成一个 DeepSeek Harness 插件，**装完直接说人话就能用**，不用敲 `/技能名`，也不用往 `~/.agents/skills` 里散装复制。
 
 | 技能 | 一句话 | 运行时 |
 |---|---|---|
@@ -58,7 +58,7 @@ plugin_manager({ action: "install_bundle", target: "file:<tgz 的绝对路径>" 
 要发布得先 `npm login` 再 `npm publish`；而新版 npm 的登录必须经过 npmjs.com 网站，
 访问不了该网站的环境（如部分内网/受限网络）登录会直接失败。这种情况下用方式一或方式三。
 
-装完后**开一个新会话**，或者直接在输入框敲 `/` 看命令菜单里有没有这六个技能。
+装完后**开一个新会话**，或者直接在输入框敲 `/` 看命令菜单里有没有这七个技能。
 
 ## 更新流程与协作约定
 
@@ -213,9 +213,26 @@ plugin_manager({ action: "install_bundle", target: "github:ligl0325/dsh-product-
 
 > 边界：要**一个 HTML 文件**的演示原型用 `quick-prototype`；要**多页工程 + 字段由规格驱动**才用它。
 
+## 场景十：给一套设计稿，重建全流程可交互 demo
+
+> 设计侧给了整套 UI 设计稿（几百张 PNG，按模块编号），要在演示环境里重建一套「主链路能走通、按角色能演示」的前端 Demo。
+
+你怎么说：
+
+- 「按这套设计稿重建 CRM 演示 demo，全流程能走通」
+- 「先盘一下设计稿，出页面清单和缺图清单」
+- 「先做零件库/设计令牌，再铺页面」
+- 「多代理并行铺，先出页面映射表」
+- 「部署到内网，给同事用」
+
+得到什么：按 S0-S8 全流程推进——素材盘点 → 逐页结构化提取（页面描述 + 组件清单 + 待确认问题单）→ 设计令牌与零件库 → 页面映射表（routes.json）→ Vue 3 工程骨架（角色/路由/四态）→ 双样板页 → 多车间并行铺量 → 全路由巡检与文案/脱敏门禁 → 内网部署（演示地址 + 一键启动 + 验收指引）；
+全程多代理车间并行，每个阶段有可验收产物和判据，不会「最后才见人」。
+
+> 边界：它管**成套设计稿 → 整个可交互工程**的大规模重建（几十到几百页）；一页/几页的单文件原型用 `quick-prototype`；字段必须由规格逐字生成的多页后台用 `spec-driven-prototype`；只评审不改页面用 `product-prototype-review`。
+
 ## 串起来用：一条真实链路
 
-新需求从 0 到交付，六个技能可以接力，每一步都是普通对话：
+新需求从 0 到交付，七个技能可以接力，每一步都是普通对话：
 
 ```text
 1. 「这个方向值不值得做」                  → 产品 Brief，先拿做/不做的结论
@@ -227,11 +244,12 @@ plugin_manager({ action: "install_bundle", target: "github:ligl0325/dsh-product-
 7. 「检查这个原型，和需求对不对得上」        → 评审报告，P0 问题先修
 8. 「根据原型和需求表出 Word 需求文档」      → 可评审/可归档的 DOCX
 9. 「上线一个月了，帮我复盘」               → 7/30/90 天价值验证
+10. 「给整套设计稿，重建全流程演示 demo」    → S0-S8 多代理车间，出可演示工程 + 部署
 ```
 
 技能之间会自动按描述切换，不用手动点名；想强制指定某个技能时用 `/product-mindset`、`/quick-prototype` 这类命令。
 
-## 六个技能的边界（避免互相抢词）
+## 七个技能的边界（避免互相抢词）
 
 - `product-mindset` 只管**方法论与文档写法**，不产 Excel 表格、不评原型；
 - `requirement-analysis` **独占**「拆需求 / 五级需求 / 需求分解表 / Excel」，只出表、不出原型；
@@ -239,7 +257,8 @@ plugin_manager({ action: "install_bundle", target: "github:ligl0325/dsh-product-
 - `spec-driven-prototype` **只做多页前端工程 + 规格驱动的字段**：字段、枚举、必填、明细列由规格生成，与来源系统逐字一致，出的是 Vue 3 多页工程。
   同样一句「做个后台原型」，**要一个文件用 `quick-prototype`，要一套字段对得上的工程用 `spec-driven-prototype`**；
 - `product-prototype-review` **只评审**原型与业务说明（单文件、多页工程、Axure 目录都能评），只出报告不改文件；
-- `axure-prd-docx` 负责**最终 Word 交付物**（截图 + 需求表格）。
+- `axure-prd-docx` 负责**最终 Word 交付物**（截图 + 需求表格）；
+- `demo-rebuild` **独占「整套设计稿 → 全流程可交互 demo 工程」的大规模重建**（S0-S8 多代理车间），不管单页原型、不管规格驱动、不做评审。
 
 想改某个技能的命中范围：改它 `SKILL.md` 顶部的 `description`（写用户会说的词），保存后下一次请求就按新词路由。
 
@@ -254,7 +273,8 @@ dsh-product-mindset-prototype/
 │   ├── product-prototype-review/                # SKILL.md（自包含，无外部依赖）
 │   ├── requirement-analysis/                    # SKILL.md + references(2) + scripts/requirement_workbook.py
 │   ├── axure-prd-docx/                          # SKILL.md + scripts(4) + references + assets + vendor/modules
-│   └── spec-driven-prototype/                   # SKILL.md + references(6) + scripts(5) + templates(页面 3 / 组件 4 / cfg.example.json)
+│   ├── spec-driven-prototype/                   # SKILL.md + references(6) + scripts(5) + templates(页面 3 / 组件 4 / cfg.example.json)
+│   └── demo-rebuild/                            # SKILL.md + references(车间提示词模板 / 提取规范模板)
 ├── locale/en.json  locale/zh.json               # Plugins 面板里的标题/说明
 ├── docs/DETAIL.md  docs/DETAIL.zh.md  docs/preview.svg
 ├── icon.svg
@@ -271,7 +291,7 @@ dsh-product-mindset-prototype/
   所以 `references/…`、`templates-*.md` 的相对引用照常可读；
 - **只用 Node 内置模块**，不依赖任何 npm 包；
 - 监听 `skills/` 的文件变化并主动刷新技能目录：改描述、改正文下一次请求即生效；
-- provider 随插件行卸载：**停用插件 = 六个技能立刻从所有会话消失**；
+- provider 随插件行卸载：**停用插件 = 七个技能立刻从所有会话消失**；
 - rank 用 300（等同文件系统 custom 根）。rank 只在**同一层内**比较：项目 100 < runtime 250 < custom 300 < 用户根 400/500 < 内置 600。
 
 ### ⚠️ 优先级须知
@@ -301,8 +321,8 @@ npm run check     # = node tools/validate.mjs && node tools/smoke.mjs
 ```
 
 - `validate.mjs`：manifest、patch 行、locale、图标、每个 skill 的 frontmatter 与相对链接是否都有目标文件。
-- `smoke.mjs`：用假 `ctx` 跑一遍 `apply()`，断言六个技能都能列出/加载、字段符合 DSH 注册表校验，
-  并且六个技能的关键词路由词还在（改描述把词改没了会直接报错）。
+- `smoke.mjs`：用假 `ctx` 跑一遍 `apply()`，断言七个技能都能列出/加载、字段符合 DSH 注册表校验，
+  并且七个技能的关键词路由词还在（改描述把词改没了会直接报错）。
 
 维护要点：
 
@@ -319,7 +339,7 @@ npm run check     # = node tools/validate.mjs && node tools/smoke.mjs
   目前验证到的是脚本与内置依赖可正常出文档；
 - `spec-driven-prototype` 的字段生成需要一个项目配置文件：`templates/cfg.example.json` 只是示例（取自参考项目），
   复制成自己的 `cfg.json` 后要改 `pageSource` / `pageAlias` / `sourceRoles` / `blocks` / `lineSets`——页面映射不到时脚本直接报错，不猜；
-- 六个技能都依赖模型按描述选技能，描述写得含糊就会选偏——命中不准时优先改 `description`。
+- 七个技能都依赖模型按描述选技能，描述写得含糊就会选偏——命中不准时优先改 `description`。
 
 ## 许可
 
